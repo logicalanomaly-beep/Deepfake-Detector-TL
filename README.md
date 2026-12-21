@@ -61,3 +61,91 @@ AI-generated faces and deepfake videos are everywhere today. In this project, yo
 - [ ]  End-to-end face-extraction + Real/Fake classification pipeline (image + short video)
 - [ ]  Deployed Streamlit / HuggingFace Spaces web app
 - [ ]  GitHub repo with accuracy notes + 2-minute demo video
+## Implementation — Gauri Tripathi
+
+### Project Objective
+
+To develop an end-to-end deepfake detection application that analyses facial regions in images and short videos using pre-trained deep learning models and provides Real/Fake predictions with associated confidence scores.
+
+### Proposed Methodology
+
+#### 1. Image and Video Preprocessing
+
+- Load and process images using OpenCV and NumPy.
+- Extract representative frames from uploaded videos.
+- Perform image resizing, colour conversion and normalization according to model requirements.
+
+#### 2. Face Detection and Extraction
+
+- Detect facial regions using MediaPipe or MTCNN.
+- Crop detected faces and prepare them for classification.
+- Handle images and video frames where no faces are detected.
+
+#### 3. Deepfake Classification
+
+- Explore open-source pre-trained deepfake classification models available on Hugging Face.
+- Use PyTorch for model inference.
+- Generate Real/Fake predictions and associated classification scores for detected faces.
+
+#### 4. Video Analysis
+
+- Sample frames from uploaded videos.
+- Perform face detection and classification on sampled frames.
+- Aggregate frame-level scores to generate an overall video-level assessment.
+
+#### 5. Model Evaluation
+
+- Evaluate the detector using a labelled subset of a publicly available deepfake dataset.
+- Calculate accuracy, precision, recall and F1-score.
+- Generate a confusion matrix and analyse incorrect predictions.
+
+#### 6. Model Comparison and Fine-Tuning
+
+- Compare two suitable pre-trained deepfake detection models on the same evaluation samples.
+- Explore fine-tuning a selected model, subject to dataset availability, computational resources and project time constraints.
+- Compare performance before and after fine-tuning, if completed.
+
+#### 7. Web Application and Deployment
+
+- Develop an interactive Streamlit application supporting image and video uploads.
+- Display classification results, confidence scores and video analysis summaries.
+- Deploy the application using Streamlit Community Cloud or Hugging Face Spaces.
+
+### Proposed Technology Stack
+
+- Python
+- NumPy
+- OpenCV
+- MediaPipe / MTCNN
+- PyTorch
+- Hugging Face Transformers
+- Scikit-learn
+- Matplotlib
+- Streamlit
+- Git and GitHub
+
+### Expected Deliverables
+
+- Image-based deepfake detection pipeline
+- Video-based deepfake detection pipeline
+- Model evaluation and performance comparison
+- Interactive deployed web application
+- Project documentation
+- Two-minute demonstration video
+
+### Limitations
+
+ Performance may vary depending on image quality, face visibility, compression and manipulation techniques.
+
+### Current Status
+
+- [x] Python and NumPy fundamentals
+- [x] Machine learning and PyTorch fundamentals
+- [ ] Image preprocessing and face extraction
+- [ ] Pre-trained model integration
+- [ ] Image detection pipeline
+- [ ] Video detection pipeline
+- [ ] Model evaluation and comparison
+- [ ] Optional fine-tuning
+- [ ] Web application and deployment
+- [ ] Final documentation and demonstration
