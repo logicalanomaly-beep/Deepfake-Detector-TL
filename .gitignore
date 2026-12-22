@@ -34,3 +34,10 @@ dataset/
 # OS
 .DS_Store
 Thumbs.db
+#My project additions:
+*.pyc
+samples/
+outputs/
+datasets/
+models/
+*.safetensors
