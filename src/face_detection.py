@@ -19,7 +19,7 @@ def detect_faces(image):
     faces=detector.detectMultiScale(
         gray,
         scaleFactor=1.1,
-        minNeighbors=5,
+        minNeighbors=7,
         minSize=(30,30)
     )
     return faces;
