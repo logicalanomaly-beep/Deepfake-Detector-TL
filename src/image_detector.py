@@ -1,4 +1,5 @@
 
+import cv2
 from src.face_detection import detect_faces
 from src.image_processing import crop_image
 
@@ -32,3 +33,41 @@ def analyze_image(image, classifier):
         })
 
     return results
+def annotate_predictions(image, results):
+
+    annotated = image.copy()
+
+    for i, result in enumerate(results):
+
+        x, y, w, h = result["box"]
+
+        label = result["label"]
+
+        confidence = result["confidence"] * 100
+
+        if label.lower() == "fake":
+            color = (0, 0, 255)
+        else:
+            color = (0, 255, 0)
+
+        cv2.rectangle(
+            annotated,
+            (x, y),
+            (x + w, y + h),
+            color,
+            2
+        )
+
+        text = f"F{i + 1}: {label} {confidence:.1f}%"
+
+        cv2.putText(
+            annotated,
+            text,
+            (x, max(20, y - 10)),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.6,
+            color,
+            2
+        )
+
+    return annotated

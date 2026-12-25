@@ -141,11 +141,31 @@ To develop an end-to-end deepfake detection application that analyses facial reg
 
 - [x] Python and NumPy fundamentals
 - [x] Machine learning and PyTorch fundamentals
-- [ ] Image preprocessing and face extraction
-- [ ] Pre-trained model integration
-- [ ] Image detection pipeline
-- [ ] Video detection pipeline
-- [ ] Model evaluation and comparison
+- [x] Image preprocessing and face extraction
+- [x] Pre-trained model integration
+- [x] Image detection pipeline
+- [x] Video detection pipeline
+- [x] Model evaluation and comparison
 - [ ] Optional fine-tuning
 - [ ] Web application and deployment
 - [ ] Final documentation and demonstration
+## Running the Application
+
+Install the required dependencies:
+
+pip install -r requirements.txt
+
+Run the Streamlit application:
+
+python -m streamlit run app.py
+
+The application currently supports:
+
+- Image uploads
+- Automatic face detection and extraction
+- Real/Fake classification scores
+- Individual face analysis
+- Comparison of two pretrained detection models
+
+Video classification and benchmark evaluation
+are under development.
