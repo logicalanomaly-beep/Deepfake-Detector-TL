@@ -2,7 +2,7 @@
 import cv2
 import numpy as np
 import streamlit as st
-
+from src.face_detection import detect_faces
 from threading import Lock
 
 from src.deepfake_classifier import (
@@ -116,7 +116,7 @@ def display_results(image, results):
 
         st.markdown(f"#### Face {i + 1}")
 
-        x, y, w, h = result["box"]
+        x, y, w, h = result["crop_box"]
 
         face = image[y:y+h, x:x+w]
 
@@ -183,7 +183,21 @@ model_choice = st.sidebar.selectbox(
         "Compare both models"
     ]
 )
+padding_percent = st.sidebar.slider(
+    "Face crop padding (%)",
+    min_value=0,
+    max_value=40,
+    value=0,
+    step=5,
+    help="Include additional context around detected faces."
+)
 
+padding = padding_percent / 100
+
+st.sidebar.caption(
+    "Experimental preprocessing setting. "
+    "Higher padding does not necessarily improve accuracy."
+)
 st.sidebar.markdown("---")
 
 st.sidebar.subheader("Supported models")
@@ -266,13 +280,13 @@ if uploaded_file is not None:
                     )
 
                     with get_analysis_lock():
-
+                        boxes = detect_faces(image)
                         baseline_results = analyze_image(
-                            image, baseline
+                            image, baseline,padding=padding,boxes=boxes
                         )
 
                         alternative_results = analyze_image(
-                            image, alternative
+                            image, alternative,padding=padding,boxes=boxes
                         )
 
                 st.subheader("Model Comparison")
@@ -315,7 +329,8 @@ if uploaded_file is not None:
 
                         results = analyze_image(
                             image,
-                            classifier
+                            classifier,
+                            padding=padding
                         )
 
                 st.subheader("Detection Results")
@@ -347,9 +362,9 @@ st.caption(
 )
 
 st.caption(
-    "During preliminary testing, the alternative model "
-    "(prithivMLmods) demonstrated better performance "
-    "on several samples, with fewer false positives. "
+    
+    
+    "On Day 7 the baseline model was used along with padding and showed much better accuracy and results."
     "However, both models can produce incorrect predictions."
 )
 

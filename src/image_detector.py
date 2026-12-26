@@ -1,18 +1,27 @@
 
 import cv2
 from src.face_detection import detect_faces
-from src.image_processing import crop_image
+from src.image_processing import crop_image, expand_box
 
 
-def analyze_image(image, classifier):
+def analyze_image(image, classifier, padding=0.0, boxes=None):
 
-    boxes = detect_faces(image)
+    if boxes is None:
+        boxes = detect_faces(image)
 
     results = []
 
     for x, y, w, h in boxes:
 
-        face = crop_image(image, x, y, w, h)
+        x, y, w, h = map(int, (x, y, w, h))
+
+        crop_box = expand_box(
+            image,
+            x, y, w, h,
+            padding
+        )
+
+        face = crop_image(image, *crop_box)
 
         if face.size == 0:
             continue
@@ -20,12 +29,8 @@ def analyze_image(image, classifier):
         prediction = classifier.predict(face)
 
         results.append({
-            "box": [
-                int(x),
-                int(y),
-                int(w),
-                int(h)
-            ],
+            "box": [x, y, w, h],
+            "crop_box": list(crop_box),
             "label": prediction["label"],
             "confidence": prediction["confidence"],
             "real_score": prediction["real_score"],
@@ -33,6 +38,7 @@ def analyze_image(image, classifier):
         })
 
     return results
+
 def annotate_predictions(image, results):
 
     annotated = image.copy()
