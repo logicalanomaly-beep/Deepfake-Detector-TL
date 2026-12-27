@@ -212,3 +212,32 @@ The experiment compared padding values of 0%, 10%, 20%, and 30% while maintainin
 
 These results were obtained on a small development dataset and should not be interpreted as general benchmark accuracy. Further evaluation on independent labelled samples is required.
 
+## Video Deepfake Detection
+
+The video detection pipeline extends the existing image classifier to short videos.
+
+The implementation uses the following steps:
+
+1. Read video metadata using OpenCV.
+2. Uniformly sample a configurable number of frames.
+3. Detect faces in each sampled frame using YuNet.
+4. Extract facial regions with configurable crop padding.
+5. Classify detected faces using pretrained deepfake detection models.
+6. Record individual face predictions, frame-level scores and approximate timestamps.
+7. Calculate face detection coverage and save structured results in JSON format.
+
+### Running Video Detection
+
+```bash
+python video_predict.py samples/video.mp4 --model baseline --frames 10 --padding 20
+```
+
+Supported classifiers include the baseline dima806 model and the alternative prithivMLmods model.
+
+### Current Limitations
+
+The video pipeline performs independent image-based classification on sampled frames rather than explicit temporal deepfake analysis. Sampling may miss short manipulated segments, and incorrect face detections or classification predictions may affect results.
+
+Frames without detected faces are reported as unclassified rather than assigned a Real or Fake score.
+
+Video-level score aggregation and formal benchmark evaluation are under development.
