@@ -169,3 +169,46 @@ The application currently supports:
 
 Video classification and benchmark evaluation
 are under development.
+## Face Detection and Preprocessing
+
+The application uses YuNet, a lightweight neural
+network-based face detector, through OpenCV.
+
+Detected facial regions are extracted and passed
+to pretrained deepfake classification models.
+
+The application supports configurable face crop
+padding to investigate the effect of surrounding
+facial context on classification performance.
+
+## Model Evaluation
+
+Two pretrained classifiers are supported:
+
+- dima806/deepfake_vs_real_image_detection
+- prithivMLmods/Deep-Fake-Detector-v2-Model
+
+Preliminary experiments compare both classifiers
+under identical face detection and preprocessing
+conditions.
+
+Formal benchmark evaluation is used to assess
+classification performance and limitations.
+
+Model confidence scores should not be interpreted
+as definitive evidence of media authenticity.
+## Face Crop Padding Experiment
+
+A preliminary experiment was conducted to investigate the effect of facial context on pretrained deepfake classification models.
+
+The experiment compared padding values of 0%, 10%, 20%, and 30% while maintaining the same face detection pipeline.
+
+### Preliminary Findings
+
+- The baseline model achieved an overall success rate of 40% without padding and 70% with 20% padding.
+- The alternative model achieved its highest observed success rate of 60% without padding.
+- Increasing facial context did not consistently improve both models.
+- Different pre-trained classifiers may benefit from different preprocessing strategies.
+
+These results were obtained on a small development dataset and should not be interpreted as general benchmark accuracy. Further evaluation on independent labelled samples is required.
+
