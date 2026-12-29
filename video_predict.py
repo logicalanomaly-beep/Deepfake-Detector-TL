@@ -13,6 +13,11 @@ from src.deepfake_classifier import (
 
 from src.video_detector import analyze_video
 
+from src.video_aggregation import (
+    aggregate_video,
+    AGGREGATION_METHODS
+)
+
 
 def main():
 
@@ -44,23 +49,52 @@ def main():
         default=0
     )
 
+    parser.add_argument(
+        "--aggregation",
+        choices=AGGREGATION_METHODS,
+        default="mean"
+    )
+
+    parser.add_argument(
+        "--threshold",
+        type=float,
+        default=50
+    )
+
+    parser.add_argument(
+        "--min-coverage",
+        type=float,
+        default=50
+    )
+
     args = parser.parse_args()
 
-    if not 1 <= args.frames <= 30:
+    # Validate arguments
 
+    if not 1 <= args.frames <= 30:
         parser.error(
             "--frames must be between 1 and 30"
         )
 
     if not 0 <= args.padding <= 40:
-
         parser.error(
             "--padding must be between 0 and 40"
         )
 
-    if not Path(args.video_path).is_file():
+    if not 0 <= args.threshold <= 100:
+        parser.error(
+            "--threshold must be between 0 and 100"
+        )
 
+    if not 0 <= args.min_coverage <= 100:
+        parser.error(
+            "--min-coverage must be between 0 and 100"
+        )
+
+    if not Path(args.video_path).is_file():
         parser.error("Video file does not exist")
+
+    # Select and load model
 
     model_id = (
         BASELINE_MODEL
@@ -73,6 +107,8 @@ def main():
     classifier = DeepfakeClassifier(model_id)
 
     print("Analyzing video...")
+
+    # Perform video analysis
 
     start_time = time.perf_counter()
 
@@ -87,6 +123,8 @@ def main():
         time.perf_counter() - start_time
     )
 
+    # Display video metadata
+
     print("\n--- Video Information ---")
 
     info = result["video_info"]
@@ -95,18 +133,18 @@ def main():
     print("Total frames:", info["total_frames"])
     print("Duration:", info["duration"])
 
+    # Display individual frame predictions
+
     print("\n--- Frame Predictions ---")
 
     for frame in result["frame_results"]:
 
         index = frame["frame_index"]
-
         timestamp = frame["timestamp"]
 
         print(f"\nFrame {index}")
 
         if timestamp is not None:
-
             print(f"Timestamp: {timestamp:.2f}s")
 
         print("Faces detected:", frame["face_count"])
@@ -114,7 +152,6 @@ def main():
         if frame["face_count"] == 0:
 
             print("No face detected")
-
             continue
 
         for i, prediction in enumerate(
@@ -138,10 +175,11 @@ def main():
             f"{frame['mean_fake_score']:.2%}"
         )
 
+    # Display analysis summary
+
     print("\n--- Analysis Summary ---")
 
     print("Model:", args.model)
-
     print("Padding:", args.padding, "%")
 
     print(
@@ -183,6 +221,74 @@ def main():
 
     result["processing_time"] = elapsed_time
 
+    # Day 9: Aggregate video scores
+
+    summary = aggregate_video(
+        result,
+        method=args.aggregation,
+        threshold=args.threshold / 100,
+        min_coverage=args.min_coverage / 100
+    )
+
+    result["summary"] = summary
+
+    # Display video-level prediction
+
+    print("\n--- Video-Level Prediction ---")
+
+    print("Prediction:", summary["label"])
+
+    print(
+        "Aggregation method:",
+        summary["method"]
+    )
+
+    if summary["video_score"] is not None:
+
+        print(
+            f"Video score: "
+            f"{summary['video_score']:.2%}"
+        )
+
+    else:
+
+        print("Video score: N/A")
+
+    print(
+        f"Decision threshold: "
+        f"{summary['threshold']:.2%}"
+    )
+
+    print(
+        f"Minimum coverage required: "
+        f"{summary['min_coverage']:.2%}"
+    )
+
+    print("Real frames:", summary["real_frames"])
+    print("Fake frames:", summary["fake_frames"])
+
+    if summary["reason"]:
+        print("Reason:", summary["reason"])
+
+    # Compare all aggregation methods
+
+    print("\n--- Aggregation Comparison ---")
+
+    for method, score in summary["scores"].items():
+
+        if score is None:
+            print(f"{method}: N/A")
+
+        else:
+            print(f"{method}: {score:.2%}")
+
+    print(
+        "\nWarning: Model scores are not "
+        "definitive evidence of authenticity."
+    )
+
+    # Save results to JSON
+
     output_dir = Path("outputs")
 
     output_dir.mkdir(exist_ok=True)
@@ -191,7 +297,10 @@ def main():
 
     output_path = output_dir / (
         f"{video_name}_{args.model}_"
-        f"p{args.padding}_n{args.frames}.json"
+        f"p{args.padding}_n{args.frames}_"
+        f"{args.aggregation}_"
+        f"t{args.threshold:g}_"
+        f"c{args.min_coverage:g}.json"
     )
 
     with open(output_path, "w") as file:

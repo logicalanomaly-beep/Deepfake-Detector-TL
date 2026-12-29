@@ -240,4 +240,31 @@ The video pipeline performs independent image-based classification on sampled fr
 
 Frames without detected faces are reported as unclassified rather than assigned a Real or Fake score.
 
-Video-level score aggregation and formal benchmark evaluation are under development.
+
+The video detection pipeline supports four aggregation methods:
+
+Mean fake score
+
+Median fake score
+
+Maximum fake score
+
+Majority voting
+
+The application provides a configurable video-level decision threshold and minimum face detection coverage requirement.
+
+Frames without detected faces are excluded from score aggregation. Videos with insufficient analyzable facial information receive an Inconclusive result.
+
+Frame-level predictions are saved in JSON format, allowing aggregation experiments to be performed without repeating model inference
+##Running Video Detection:
+python video_predict.py samples/video.mp4 --model baseline --frames 10 --padding 20 --aggregation mean --threshold 50
+##Visualizing Predictions:
+python visualize_video.py outputs/result.json
+The visualization displays frame-level fake scores across the video timeline.
+##Limitations:
+
+Video-level aggregation may reduce the impact of isolated incorrect frame predictions but cannot reliably correct systematic model errors.
+
+The current implementation performs frame-based classification rather than explicit temporal modelling. Model scores are not calibrated probabilities or definitive evidence of media authenticity.
+
+Formal benchmark evaluation is required to determine the most suitable model, preprocessing configuration, aggregation method and decision threshold.

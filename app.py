@@ -356,23 +356,15 @@ st.divider()
 st.markdown("#### Model Performance & Limitations")
 
 st.caption(
-    "The baseline model (dima806) was trained on an "
-    "older dataset and may struggle to generalize "
-    "to certain images."
+    "Preliminary experiments indicate that the two "
+    "models have different strengths and limitations. "
+    "The baseline has shown false positives on genuine "
+    "media, while the alternative has missed some "
+    "known facial manipulations."
 )
 
 st.caption(
-    
-    
-    "On Day 7 the baseline model was used along with padding and showed much better accuracy and results."
-    "However, both models can produce incorrect predictions."
-)
-
-st.caption(
-    "Formal benchmark evaluation is required to establish "
-    "the comparative accuracy of both models."
-)
-
-st.caption(
-    "Deepfake Detection Project | Image Classification MVP"
+    "Performance varies with preprocessing and input "
+    "data. Independent benchmark evaluation is "
+    "required to establish comparative accuracy."
 )
