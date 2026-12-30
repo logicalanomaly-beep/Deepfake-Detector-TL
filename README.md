@@ -268,3 +268,48 @@ Video-level aggregation may reduce the impact of isolated incorrect frame predic
 The current implementation performs frame-based classification rather than explicit temporal modelling. Model scores are not calibrated probabilities or definitive evidence of media authenticity.
 
 Formal benchmark evaluation is required to determine the most suitable model, preprocessing configuration, aggregation method and decision threshold.
+
+## Streamlit Image & Video Analyzer
+
+The project provides a unified Streamlit interface for image-based and frame-based video deepfake detection.
+
+### Features
+
+- Image and short MP4 video uploads.
+- Automatic face detection using YuNet.
+- Configurable face crop padding.
+- Two pretrained deepfake classifiers.
+- Side-by-side model comparison.
+- Configurable video frame sampling.
+- Mean, median, maximum and voting aggregation.
+- Adjustable video-level decision thresholds.
+- Inconclusive results when facial information is insufficient.
+- Annotated face bounding boxes and sampled frame previews.
+- Frame-level fake score visualization.
+- Downloadable JSON video analysis reports.
+
+### Running the Application
+
+```bash
+python -m streamlit run app.py
+```
+
+### Supported Inputs
+
+Images: JPG, JPEG and PNG, up to 10 MB.
+
+Videos: MP4, up to 50 MB and 30 seconds, with a maximum pixel count equivalent to 1080p.
+
+### Implementation Details
+
+Pretrained classifiers are cached to avoid repeated model initialization. Analysis results are retained using Streamlit Session State.
+
+Changing video aggregation methods, decision thresholds or minimum coverage requirements does not require additional neural network inference.
+
+Uploaded videos are processed using temporary files, which are removed after analysis.
+
+### Limitations
+
+The detector performs frame-based video analysis rather than explicit temporal modelling. Preliminary experiments demonstrate both false positives and false negatives.
+
+Model scores are not calibrated probabilities and should not be treated as definitive evidence of authenticity. Formal benchmark evaluation is required to establish classification reliability.

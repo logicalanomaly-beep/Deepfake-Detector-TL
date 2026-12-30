@@ -13,7 +13,8 @@ def analyze_video(
     path,
     classifier,
     n_frames=10,
-    padding=0.0
+    padding=0.0,
+    preview_callback=None
 ):
 
     if not 1 <= n_frames <= 30:
@@ -48,6 +49,12 @@ def analyze_video(
             classifier,
             padding=padding
         )
+        if preview_callback is not None:
+            preview_callback(
+            int(frame_index),
+        frame,
+        predictions
+    )
 
         face_count = len(predictions)
 
