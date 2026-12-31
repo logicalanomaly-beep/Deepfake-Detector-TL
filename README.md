@@ -313,3 +313,18 @@ Uploaded videos are processed using temporary files, which are removed after ana
 The detector performs frame-based video analysis rather than explicit temporal modelling. Preliminary experiments demonstrate both false positives and false negatives.
 
 Model scores are not calibrated probabilities and should not be treated as definitive evidence of authenticity. Formal benchmark evaluation is required to establish classification reliability.
+### Preliminary Development Benchmark Results
+
+The evaluation was conducted on 20 videos from FaceForensics++, comprising 10 genuine and 10 manipulated videos.
+
+A total of 48 combinations of classifiers, crop padding, aggregation methods and decision thresholds were evaluated.
+
+| Metric | Best observed result |
+| Development accuracy | 75.00% |
+| Precision | 85.71% |
+| Recall | 60.00% |
+| F1-score | 70.59% |
+| Classification coverage | 100.00% |
+
+The best observed configuration used the alternative pretrained classifier with 20% face crop padding, median aggregation, ten sampled frames and a 70% decision threshold.
+The results demonstrate the importance of preprocessing and score aggregation in deepfake detection. However, these settings were selected using the development dataset, and their performance must be verified on the separate held-out test subset.
