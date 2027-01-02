@@ -328,3 +328,33 @@ A total of 48 combinations of classifiers, crop padding, aggregation methods and
 
 The best observed configuration used the alternative pretrained classifier with 20% face crop padding, median aggregation, ten sampled frames and a 70% decision threshold.
 The results demonstrate the importance of preprocessing and score aggregation in deepfake detection. However, these settings were selected using the development dataset, and their performance must be verified on the separate held-out test subset.
+### Development Threshold Optimization Results
+
+A grid search evaluated 336 combinations of pretrained classifiers, crop padding, aggregation methods and decision thresholds using 20 development videos.
+
+The selected provisional configuration was:
+
+- Classifier: `prithivMLmods/Deep-Fake-Detector-v2-Model`
+- Face crop padding: 0%
+- Sampled frames: 10
+- Aggregation: Median
+- Decision threshold: 40%
+- Minimum face detection coverage: 50%
+
+| Metric | Development result |
+|---|---:|
+| Accuracy | 75.00% |
+| Precision | 77.78% |
+| Recall | 70.00% |
+| F1-score | 73.68% |
+| Specificity | 80.00% |
+| ROC-AUC | 0.730 |
+| Classification coverage | 100.00% |
+
+The configuration achieved seven true positives, eight true negatives, two false positives and three false negatives.
+
+The alternative classifier achieved consistently higher development ROC-AUC values than the baseline across the tested aggregation methods and padding configurations. The highest observed ROC-AUC was 0.750, achieved using the alternative classifier with 20% padding and median aggregation.
+
+The selected configuration maintained the previous maximum development accuracy of 75% while improving deepfake recall from 60% to 70%.
+
+These findings remain preliminary because the development dataset contains only five related source-pair groups. Final configuration selection and independent held-out evaluation are required before reporting validated test performance.
