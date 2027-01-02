@@ -32,7 +32,9 @@ CONFIGURATIONS = [
     "baseline_p0_n10",
     "baseline_p20_n10",
     "alternative_p0_n10",
-    "alternative_p20_n10"
+    "alternative_p20_n10",
+    "specialized_p0_n10",
+    "specialized_p20_n10"
 ]
 
 def load_results():

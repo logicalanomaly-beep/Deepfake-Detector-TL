@@ -14,31 +14,44 @@ from src.image_processing import to_rgb
 BASELINE_MODEL = "dima806/deepfake_vs_real_image_detection"
 
 ALTERNATIVE_MODEL = "prithivMLmods/Deep-Fake-Detector-v2-Model"
+SPECIALIZED_MODEL = "hamzenium/ViT-Deepfake-Classifier"
+
+SPECIALIZED_REVISION = "c8c46cf468fce0c12badc29dd63fcaee849d4565"
 
 MODEL_ID = BASELINE_MODEL
 
 
 class DeepfakeClassifier:
 
+    
     def __init__(self, model_id=MODEL_ID):
 
         self.model_id = model_id
 
         self.device = torch.device("cpu")
 
+        load_options = {}
+
+        if model_id == SPECIALIZED_MODEL:
+
+            load_options["revision"] = SPECIALIZED_REVISION
+
         self.processor = AutoImageProcessor.from_pretrained(
             model_id,
-            use_fast=False
+            use_fast=False,
+            **load_options
         )
 
         self.model = AutoModelForImageClassification.from_pretrained(
             model_id,
-            use_safetensors=True
+            use_safetensors=True,
+            **load_options
         )
 
         self.model.to(self.device)
 
         self.model.eval()
+
 
     def predict(self, face):
 

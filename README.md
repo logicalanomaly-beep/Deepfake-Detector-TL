@@ -358,3 +358,52 @@ The alternative classifier achieved consistently higher development ROC-AUC valu
 The selected configuration maintained the previous maximum development accuracy of 75% while improving deepfake recall from 60% to 70%.
 
 These findings remain preliminary because the development dataset contains only five related source-pair groups. Final configuration selection and independent held-out evaluation are required before reporting validated test performance.
+## Final Model Selection and Evaluation Results
+
+Three pretrained deepfake classifiers were compared using a locally downloaded FaceForensics++ subset containing 20 genuine and 20 manipulated videos at c23 compression quality.
+
+A source-group-aware split was used to construct balanced development and held-out test subsets, each containing 20 videos.
+
+A grid search evaluated 504 combinations of classifiers, face crop padding, aggregation methods and decision thresholds on the development subset.
+
+### Selected Configuration
+
+| Parameter | Value |
+|---|---|
+| Model | `hamzenium/ViT-Deepfake-Classifier` |
+| Architecture | Vision Transformer |
+| Face crop padding | 0% |
+| Sampled frames | 10 |
+| Aggregation method | Mean |
+| Decision threshold | 50% |
+| Minimum face detection coverage | 50% |
+
+The selected configuration was frozen before held-out evaluation.
+
+### Final Performance
+
+| Metric | Development | Held-out Test |
+|---|---:|---:|
+| Accuracy | 100.00% | 85.00% |
+| Precision | 100.00% | 88.89% |
+| Recall | 100.00% | 80.00% |
+| F1-score | 100.00% | 84.21% |
+| Specificity | 100.00% | 90.00% |
+| ROC-AUC | 1.000 | 0.960 |
+| Classification coverage | 100.00% | 100.00% |
+
+The final configuration correctly classified 17 of 20 held-out videos, producing eight true positives, nine true negatives, one false positive and two false negatives.
+
+Average held-out video processing time was approximately 2.53 seconds on the local CPU-based environment, excluding model initialization.
+
+### Findings and Limitations
+
+The specialized facial forgery classifier substantially outperformed the original classifiers on the development subset.
+
+The final held-out evaluation demonstrated strong score discrimination, with a ROC-AUC of 0.960 and an accuracy of 85%.
+
+No neural network weights were modified during this project. Improvements were obtained through pretrained model selection, preprocessing experiments, score aggregation and threshold optimization.
+
+The evaluation is limited to a small FaceForensics++ subset containing a restricted number of source groups, one manipulation category and one compression setting. Possible overlap with the pretrained models' original training data cannot be ruled out.
+
+The results should not be interpreted as universal deepfake detection accuracy. Model outputs are not calibrated probabilities or definitive evidence of media authenticity.

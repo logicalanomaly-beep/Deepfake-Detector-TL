@@ -8,7 +8,8 @@ from pathlib import Path
 from src.deepfake_classifier import (
     DeepfakeClassifier,
     BASELINE_MODEL,
-    ALTERNATIVE_MODEL
+    ALTERNATIVE_MODEL,
+    SPECIALIZED_MODEL
 )
 
 from src.video_detector import analyze_video
@@ -22,7 +23,8 @@ OUTPUT = Path("outputs/benchmark")
 
 MODELS = {
     "baseline": BASELINE_MODEL,
-    "alternative": ALTERNATIVE_MODEL
+    "alternative": ALTERNATIVE_MODEL,
+    "specialized": SPECIALIZED_MODEL
 }
 
 PADDINGS = [0, 20]
